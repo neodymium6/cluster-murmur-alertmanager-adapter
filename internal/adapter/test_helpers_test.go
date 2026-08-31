@@ -17,15 +17,16 @@ func testConfig() Config {
 
 func testPayload() AlertmanagerPayload {
 	return AlertmanagerPayload{
-		Version:           "4",
-		GroupKey:          "{}:{alertname=\"ExampleUnavailable\"}",
-		TruncatedAlerts:   0,
-		Status:            "firing",
-		Receiver:          "example-receiver",
-		GroupLabels:       map[string]string{"alertname": "ExampleUnavailable"},
-		CommonLabels:      map[string]string{"severity": "warning"},
-		CommonAnnotations: map[string]string{"summary": "untrusted and ignored"},
-		ExternalURL:       "https://alertmanager.example.invalid/",
+		Version:            "4",
+		GroupKey:           "{}:{alertname=\"ExampleUnavailable\"}",
+		TruncatedAlerts:    0,
+		Status:             "firing",
+		Receiver:           "example-receiver",
+		GroupLabels:        map[string]string{"alertname": "ExampleUnavailable"},
+		CommonLabels:       map[string]string{"severity": "warning"},
+		CommonAnnotations:  map[string]string{"summary": "untrusted and ignored"},
+		ExternalURL:        "https://alertmanager.example.invalid/",
+		NotificationReason: "firing",
 		Alerts: []Alert{
 			{
 				Status: "firing",

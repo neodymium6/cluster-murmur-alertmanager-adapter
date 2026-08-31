@@ -2,6 +2,7 @@ package adapter
 
 import (
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -80,5 +81,13 @@ func TestTransformRejectsTruncationAndInvalidResolvedTime(t *testing.T) {
 	payload.Alerts[0].EndsAt = "2026-08-30T14:00:00Z"
 	if _, _, err := Transform(payload, testConfig()); err == nil {
 		t.Fatal("expected invalid resolved time to be rejected")
+	}
+}
+
+func TestTransformBoundsNotificationReason(t *testing.T) {
+	payload := testPayload()
+	payload.NotificationReason = strings.Repeat("x", maxTransportString+1)
+	if _, _, err := Transform(payload, testConfig()); err == nil {
+		t.Fatal("expected oversized notification reason to be rejected")
 	}
 }

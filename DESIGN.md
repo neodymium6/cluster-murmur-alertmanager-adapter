@@ -17,8 +17,9 @@ are not forwarded.
 The inbound listener requires TLS 1.2 or newer and one Bearer credential before
 the request body is read. It accepts only `POST /api/v1/alerts`, a known body
 length, JSON media type, one request per connection, and a bounded Alertmanager
-version 4 document. Header, body, connection, concurrency, and time limits are
-fixed in code.
+version 4 document, including Alertmanager's bounded `notification_reason`
+field. The notification reason is validated but never forwarded. Header, body,
+connection, concurrency, and time limits are fixed in code.
 
 The outbound client can connect only to IPv4 loopback and the configured port.
 It disables environment proxies and redirects. Each mapped alert is submitted

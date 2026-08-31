@@ -17,16 +17,17 @@ const (
 var fingerprintPattern = regexp.MustCompile(`^[0-9a-fA-F]{16,128}$`)
 
 type AlertmanagerPayload struct {
-	Version           string            `json:"version"`
-	GroupKey          string            `json:"groupKey"`
-	TruncatedAlerts   uint64            `json:"truncatedAlerts"`
-	Status            string            `json:"status"`
-	Receiver          string            `json:"receiver"`
-	GroupLabels       map[string]string `json:"groupLabels"`
-	CommonLabels      map[string]string `json:"commonLabels"`
-	CommonAnnotations map[string]string `json:"commonAnnotations"`
-	ExternalURL       string            `json:"externalURL"`
-	Alerts            []Alert           `json:"alerts"`
+	Version            string            `json:"version"`
+	GroupKey           string            `json:"groupKey"`
+	TruncatedAlerts    uint64            `json:"truncatedAlerts"`
+	Status             string            `json:"status"`
+	Receiver           string            `json:"receiver"`
+	GroupLabels        map[string]string `json:"groupLabels"`
+	CommonLabels       map[string]string `json:"commonLabels"`
+	CommonAnnotations  map[string]string `json:"commonAnnotations"`
+	ExternalURL        string            `json:"externalURL"`
+	NotificationReason string            `json:"notification_reason"`
+	Alerts             []Alert           `json:"alerts"`
 }
 
 type Alert struct {
@@ -54,7 +55,8 @@ type NormalizedEvent struct {
 func (payload AlertmanagerPayload) Validate() error {
 	if payload.Version != "4" || (payload.Status != "firing" && payload.Status != "resolved") ||
 		!validTransportString(payload.GroupKey) || !validTransportString(payload.Receiver) ||
-		!validTransportString(payload.ExternalURL) || payload.TruncatedAlerts != 0 ||
+		!validTransportString(payload.ExternalURL) || !validTransportString(payload.NotificationReason) ||
+		payload.TruncatedAlerts != 0 ||
 		len(payload.Alerts) == 0 || len(payload.Alerts) > maxAlertCount ||
 		!validStringMap(payload.GroupLabels) || !validStringMap(payload.CommonLabels) ||
 		!validStringMap(payload.CommonAnnotations) {
