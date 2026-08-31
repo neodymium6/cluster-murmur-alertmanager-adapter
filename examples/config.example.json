@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "source": "alertmanager",
+  "alerts": {
+    "ExampleComponentUnavailable": {
+      "subject": "example-component",
+      "group": "operations",
+      "summary": "The example component is unavailable.",
+      "severities": [
+        "warning",
+        "critical"
+      ]
+    }
+  }
+}
