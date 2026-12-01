@@ -25,6 +25,7 @@ type AlertmanagerPayload struct {
 	GroupLabels        map[string]string `json:"groupLabels"`
 	CommonLabels       map[string]string `json:"commonLabels"`
 	CommonAnnotations  map[string]string `json:"commonAnnotations"`
+	RouteLabels        map[string]string `json:"routeLabels"`
 	ExternalURL        string            `json:"externalURL"`
 	NotificationReason string            `json:"notification_reason"`
 	Alerts             []Alert           `json:"alerts"`
@@ -59,7 +60,7 @@ func (payload AlertmanagerPayload) Validate() error {
 		payload.TruncatedAlerts != 0 ||
 		len(payload.Alerts) == 0 || len(payload.Alerts) > maxAlertCount ||
 		!validStringMap(payload.GroupLabels) || !validStringMap(payload.CommonLabels) ||
-		!validStringMap(payload.CommonAnnotations) {
+		!validStringMap(payload.CommonAnnotations) || !validStringMap(payload.RouteLabels) {
 		return errors.New("invalid Alertmanager payload")
 	}
 	for _, alert := range payload.Alerts {
